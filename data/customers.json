@@ -1,0 +1,26 @@
+[
+  {
+    "id": 2,
+    "name": "Eric Amoah",
+    "email": "ericamoah@email.com",
+    "phone": "024488833"
+  },
+  {
+    "id": 3,
+    "name": "Mark Doe",
+    "email": "markdoe@email.com",
+    "phone": "020488833"
+  },
+  {
+    "id": 4,
+    "name": "Franca Esther",
+    "email": "franca@email.com",
+    "phone": "020408833"
+  },
+  {
+    "id": 5,
+    "name": "Evans Elliot",
+    "email": "evans@email.com",
+    "phone": "020408023"
+  }
+]
