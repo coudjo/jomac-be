@@ -12,19 +12,10 @@
     "id": 2,
     "customerId": 2,
     "product": "65' TCL TV",
-    "quantity": 1,
+    "quantity": 3,
     "price": 6500,
-    "total": 6500,
+    "total": 19500,
     "date": "2026-11-28T21:52:32.241Z"
-  },
-  {
-    "id": 3,
-    "customerId": 2,
-    "product": "65' TCL TV",
-    "quantity": 1,
-    "price": 6500,
-    "total": 6500,
-    "date": "2026-11-28T22:01:13.685Z"
   },
   {
     "id": 4,

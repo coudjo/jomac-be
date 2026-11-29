@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "username": "john@email.com",
+    "password": "$2b$12$ITndqYqlbkdjqrHgJInI/.Z1RqQrMq40J9hdBSMqFwD0Y.1zYStF6"
+  },
+  {
+    "id": 2,
+    "username": "esther@email.com",
+    "password": "$2b$12$Jor0zwyKPb3udWbXXcfgoef1ElpV1cK/rvuyEYY/OJd6GL8UVoQ7K"
+  }
+]

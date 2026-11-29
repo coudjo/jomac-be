@@ -47,4 +47,36 @@ router.post('/', async (req, res) => {
     res.status(201).json(newPurchase);
 });
 
+router.delete('/:id', async (req, res) => {
+    const id = Number(req.params.id);
+    const purchases = await utils.readData('purchases');
+    const index = purchases.findIndex(p => p.id === id);
+    if(index === -1)
+        return res.status(404).json({ error: 'Purchase not found' });
+
+    const deleted = purchases.splice(index, 1);
+    await utils.saveData('purchases', purchases);
+    res.json({ message: 'Purchase Deleted Successfully!', purchase: deleted });
+});
+
+router.put('/:id', async (req, res) => {
+    const { product, quantity, price } = req.body;
+    const id = Number(req.params.id);
+    const purchases = await utils.readData('purchases');
+    const purchase = purchases.find(p => p.id === id);
+    if(!purchase)
+        return res.status(404).json({ error: 'Purchase not found' });
+
+    if(!isFinite(quantity) || !quantity > 0 || !price > 0)
+        return res.status(400).json({ error: 'Quantity must be a positive number and Price must be greater than 0' });
+
+    if (product) purchase.product = product;
+    if (quantity) purchase.quantity = quantity;
+    if (price) purchase.price = price;
+    purchase.total = purchase.quantity * purchase.price;
+
+    await utils.saveData('purchases', purchases);
+    res.json(purchase);
+});
+
 export default router;
