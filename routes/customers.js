@@ -1,9 +1,15 @@
 import { Router } from 'express';
+import { z } from 'zod';
 import utils from '../utils.js';
+import consumerSchema from '../schemas/consumers.js';
 
 const customerRouter = Router();
 
 customerRouter.get('/', async (req, res) => {
+    const userId = req.id;
+    if (userId !== 1)
+        res.json({ message: 'You do not have permission to view all Customers '});
+    
     const customers = await utils.readData('customers');
     res.json(customers);
 });
@@ -27,12 +33,11 @@ customerRouter.get('/customer/search', async (req, res) => {
 });
 
 customerRouter.post('/', async (req, res) => {
-    const { name, email, phone } = req.body;
-    if (!name || !email || !phone)
-        return res.status(400).json({ error: 'Please provide all the customer details' });
+    const validation = validate(req.body);
+    if(!validation.success)
+        return res.status(400).json({ error: validation.error.message });
 
-    if(!email.includes('@'))
-        return res.status(400).json({ error: 'Please provide a valid email address' });
+    const { name, email, phone } = validation.data;
 
     const customers = await utils.readData('customers');
 
@@ -84,5 +89,10 @@ customerRouter.delete('/:id', async (req, res) => {
     const deleted = customers.splice(index, 1);
     res.json({ message: 'Customer Deleted Successfully!', customer: deleted });
 });
+
+const validate = (data) => {
+    const validatioRes = z.safeParse(consumerSchema, data);
+    return validatioRes;
+}
 
 export default customerRouter;

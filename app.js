@@ -1,14 +1,18 @@
 import express, { response } from 'express';
+import cookieParser from 'cookie-parser';
 import customers from './routes/customers.js';
 import purchases from './routes/purchases.js';
 import auth from './routes/auth.js';
+import requireAuth from './middlewares/requireAuth.js';
 
 const app = express();
 const PORT = 3000;
 
 app.use(express.json());
-app.use('/customers', customers);
-app.use('/purchases', purchases);
+app.use(cookieParser());
+
+app.use('/customers', requireAuth, customers);
+app.use('/purchases', requireAuth, purchases);
 app.use('/auth', auth);
 
 app.get('/', (req, res) => {

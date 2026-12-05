@@ -22,5 +22,17 @@
     "name": "Evans Elliot",
     "email": "evans@email.com",
     "phone": "020408023"
+  },
+  {
+    "id": 6,
+    "name": "Wilson Amofa",
+    "email": "wilson@email.com",
+    "phone": "02034334499"
+  },
+  {
+    "id": 7,
+    "name": "Wilson Duah",
+    "email": "duah@email.com",
+    "phone": "0203433449"
   }
 ]
