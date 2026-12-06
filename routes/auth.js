@@ -38,7 +38,7 @@ router.post('/login', async (req, res) => {
     if (!passMatch)
         return res.status(404).json({ error: 'Invalid username or password' });
 
-    const token = jwt.sign({ sub: user.id, exp: Math.floor(Date.now() / 1000) + (60 * 60) }, '54497f1a-9700-4046-b44b-8c524c582fca');
+    const token = jwt.sign({ sub: user.id, exp: Math.floor(Date.now() / 1000) + (60 * 60) }, process.env.JWT_SECRET);
     res.cookie('token', token, {
         httpOnly: true,
         secure: true,

@@ -5,8 +5,10 @@ import purchases from './routes/purchases.js';
 import auth from './routes/auth.js';
 import requireAuth from './middlewares/requireAuth.js';
 
+import dotenv from 'dotenv';
+dotenv.config();
+
 const app = express();
-const PORT = 3000;
 
 app.use(express.json());
 app.use(cookieParser());
@@ -16,11 +18,21 @@ app.use('/purchases', requireAuth, purchases);
 app.use('/auth', auth);
 
 app.get('/', (req, res) => {
-    const maxValue = Math.max(2,5,8,1,0,4);
-    console.log(maxValue);
+    console.log('JWT Secret:', process.env.JWT_SECRET);
     res.send('Hello. from the CRM API!');
 });
 
-app.listen(PORT, () => {
-    console.log(`Server is running at http://localhost:${PORT}`);
+app.use((err, req, res, next) => {
+    const statusCode = err.status || 500;
+    
+    if (statusCode >= 500) {
+        console.error(err.stack);
+        res.status(500).json({ error: 'Internal Server Error' });
+    } else {
+        res.status(statusCode).json({ error: err.message });
+    }
+});
+
+app.listen(process.env.PORT, () => {
+    console.log(`Server is running at http://localhost:${process.env.PORT}`);
 });

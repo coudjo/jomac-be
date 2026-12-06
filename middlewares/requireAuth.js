@@ -7,8 +7,7 @@ const requireAuth = (req, res, next) => {
         res.status(401).json({ message: 'Please Log in first' });
 
     try {
-        const payload = jwt.verify(token, '54497f1a-9700-4046-b44b-8c524c582fca');
-        console.log(payload);
+        const payload = jwt.verify(token, process.env.JWT_SECRET);
         req.id = Number(payload.sub);
     } catch (error) {
         console.log(error.message);
